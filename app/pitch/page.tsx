@@ -6,7 +6,7 @@ import Portrait from '../components/portrait';
 import WeekPlanner from '../components/week-planner';
 import Stamp from '../components/stamp';
 import { ArrowDown } from '../components/icons';
-import { currentPrice, formatPrice, pitchPriceDetail, priceLabel } from '@/lib/offer';
+import { currentPrice, formatPrice, priceLabel } from '@/lib/offer';
 
 export const metadata: Metadata = {
   title: 'Get 5 Hours a Week Back | Developers Decide',
@@ -38,7 +38,6 @@ const big = 'font-extrabold text-jumbo m-0 [font-stretch:88%] text-balance';
 const sub = 'text-lead sm:text-h3 m-0 mt-6 max-w-measure';
 
 export default async function PitchPage() {
-  const pitchDetail = pitchPriceDetail();
   const qr = await QRCode.toString(BOOK_URL, {
     type: 'svg',
     margin: 0,
@@ -100,7 +99,6 @@ export default async function PitchPage() {
         <div className="font-extrabold text-jumbo [font-stretch:85%]">
           {formatPrice(currentPrice())}
         </div>
-        {pitchDetail && <p className={sub}>{pitchDetail}</p>}
       </>,
     ],
     [

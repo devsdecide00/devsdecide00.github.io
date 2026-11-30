@@ -8,15 +8,7 @@ import WeekPlanner from './components/week-planner';
 import Stamp from './components/stamp';
 import ToolExamples from './components/tool-examples';
 import { Plus } from './components/icons';
-import {
-  currentPrice,
-  formatPrice,
-  foundingFaqAnswer,
-  heroFounding,
-  priceCardDetail,
-  priceLabel,
-  showFoundingFaq,
-} from '@/lib/offer';
+import { currentPrice, formatPrice, priceCardDetail, priceLabel } from '@/lib/offer';
 
 const title = 'Get 5 Hours a Week Back | Developers Decide';
 const description =
@@ -60,7 +52,6 @@ const wrap = 'max-w-page mx-auto px-4 sm:px-8';
 
 export default function HomePage() {
   const price = formatPrice(currentPrice());
-  const founding = heroFounding();
   const faqs = [
     {
       q: 'What kind of tools?',
@@ -71,14 +62,6 @@ export default function HomePage() {
       a: 'No. Every tool in the report comes with plain setup steps written for a busy owner. If you’d rather I set them up for you, that’s priced separately and quoted after the report.',
     },
     { q: 'Do the tool companies pay you?', a: 'No. I recommend what fits, including free options when they’re good enough.' },
-    ...(showFoundingFaq()
-      ? [
-          {
-            q: 'Why the founding price?',
-            a: foundingFaqAnswer(),
-          },
-        ]
-      : []),
     {
       q: 'When do I pay?',
       a: `When you book, before the interview. If I can’t find realistic ways to save at least 5 hours a week, I refund the full ${price}.`,
@@ -108,11 +91,6 @@ export default function HomePage() {
           <BookCallLink location="home_hero" className={buttonClass}>
             Book your assessment
           </BookCallLink>
-          {founding && (
-            <p className="text-small text-ink-soft mt-6 mb-0">
-              {founding.lead} <strong className="text-ink">{founding.price}</strong> {founding.rest}
-            </p>
-          )}
         </div>
         <WeekPlanner className="mx-1 sm:mx-0" />
       </section>
